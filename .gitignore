@@ -1,0 +1,7 @@
+﻿data/crudo/
+.env
+.streamlit/secrets.toml
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
