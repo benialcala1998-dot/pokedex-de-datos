@@ -1,0 +1,135 @@
+/* Indicadores generales */
+[data-testid="stMetric"] {
+    border-radius: 18px;
+    padding: 20px;
+    background: rgba(128, 128, 128, 0.08);
+}
+
+/* Tarjetas Pokémon */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Imágenes */
+[data-testid="stImage"] img {
+    transition: transform 0.3s;
+}
+
+[data-testid="stImage"] img:hover {
+    transform: scale(1.05);
+}
+
+/* Títulos */
+h1 {
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+/* Tarjetas con mayor contraste */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(128, 128, 128, 0.06);
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+/* Botones de las tarjetas */
+[data-testid="stButton"] button {
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+[data-testid="stButton"] button:hover {
+    background-color: #DC2626;
+    color: white;
+    border-color: #DC2626;
+}
+
+/* Valores de los indicadores */
+[data-testid="stMetricValue"] {
+    font-weight: 800;
+}
+
+.st-key-indicador_pokemon [data-testid="stMetricValue"] {
+    color: #EF4444 !important;
+}
+
+.st-key-indicador_generaciones [data-testid="stMetricValue"] {
+    color: #3B82F6 !important;
+}
+
+.st-key-indicador_legendarios [data-testid="stMetricValue"] {
+    color: #D97706 !important;
+}
+
+.st-key-indicador_miticos [data-testid="stMetricValue"] {
+    color: #A855F7 !important;
+}
+/* Fondos de las tarjetas según su tipo principal */
+
+[class*="st-key-tarjeta_green_"] {
+    background-color: rgba(34, 197, 94, 0.22) !important;
+}
+
+[class*="st-key-tarjeta_red_"] {
+    background-color: rgba(239, 68, 68, 0.22) !important;
+}
+
+[class*="st-key-tarjeta_blue_"] {
+    background-color: rgba(59, 130, 246, 0.22) !important;
+}
+
+[class*="st-key-tarjeta_violet_"] {
+    background-color: rgba(168, 85, 247, 0.22) !important;
+}
+
+[class*="st-key-tarjeta_yellow_"] {
+    background-color: rgba(234, 179, 8, 0.22) !important;
+}
+
+[class*="st-key-tarjeta_orange_"] {
+    background-color: rgba(249, 115, 22, 0.22) !important;
+}
+
+[class*="st-key-tarjeta_gray_"] {
+    background-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+[class*="st-key-tarjeta_"] {
+    border-radius: 20px;
+}
+/* Cabecera principal */
+.cabecera-pokedex {
+    background: linear-gradient(120deg, #991B1B, #DC2626, #EA580C);
+    padding: 24px 30px;
+    border-radius: 22px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.cabecera-pokedex h1,
+.cabecera-pokedex h1 span {
+    color: white !important;
+    font-size: 42px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+}
+
+.cabecera-pokedex > span {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.cabecera-pokedex p {
+    color: #FEE2E2;
+    margin: 8px 0 0;
+}
