@@ -19,6 +19,10 @@ def cargar_datos():
 df = cargar_datos()
 if "vista_ficha" not in st.session_state:
     st.session_state["vista_ficha"] = False
+def reiniciar_vista():
+    st.session_state["vista_ficha"] = False
+    st.session_state["pagina_guardada"] = 1
+    st.session_state["selector_pagina"] = 1    
 colores_tipos = {
     "Normal": "gray",
     "Fuego": "red",
@@ -72,15 +76,13 @@ seccion = st.sidebar.radio("Menú", ["Pokédex", "Análisis"])
 if seccion == "Pokédex":
     st.sidebar.header("Filtros")
 
-    busqueda = st.sidebar.text_input("Buscar por nombre")
+    busqueda = st.sidebar.text_input("Buscar por nombre", on_change=reiniciar_vista)
     
     tipos = pd.concat([df["tipo_1"], df["tipo_2"]]).dropna().unique()
-    tipo = st.sidebar.selectbox("Tipo", ["Todos"] + sorted(tipos))
-    
-    generacion = st.sidebar.selectbox("Generación", ["Todas"] + list(range(1, 10)))
-    
-    legendario = st.sidebar.selectbox("Legendario", ["Todos", "Sí", "No"])
-    mitico = st.sidebar.selectbox("Mítico", ["Todos", "Sí", "No"])    
+    tipo = st.sidebar.selectbox("Tipo", ["Todos"] + sorted(tipos), on_change=reiniciar_vista)
+    generacion = st.sidebar.selectbox("Generación", ["Todas"] + list(range(1, 10)), on_change=reiniciar_vista)
+    legendario = st.sidebar.selectbox("Legendario", ["Todos", "Sí", "No"], on_change=reiniciar_vista)
+    mitico = st.sidebar.selectbox("Mítico", ["Todos", "Sí", "No"], on_change=reiniciar_vista)
     
     df_filtrado = df.copy()
     
