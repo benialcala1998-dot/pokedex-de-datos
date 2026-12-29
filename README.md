@@ -1,139 +1,193 @@
+
 # Pokédex de Datos
 
-Análisis de los **1.025 Pokémon de las generaciones I a IX** utilizando Python, SQL y Streamlit.
+Análisis de los 1.025 Pokémon de las generaciones I a IX utilizando Python, Pandas, SQL, Streamlit y Power BI.
 
-Proyecto desarrollado como prueba técnica de Navidad del bootcamp de Análisis de Datos e Inteligencia Artificial. El objetivo es trabajar con datos reales de una API, prepararlos para su análisis y presentar los resultados en una aplicación interactiva.
+Proyecto desarrollado como prueba técnica de Navidad del bootcamp de Análisis de Datos e Inteligencia Artificial de Upgrade Hub.
 
-![Vista principal de la Pokédex](docs/img/pokedex.png.png)
+## 1. Aplicación y panel de Power BI
 
-## Objetivos
+### Pokédex interactiva
 
-- Extraer información de una API REST y construir un conjunto de datos propio.
-- Limpiar y validar los datos con Pandas.
-- Almacenar la información en SQLite y resolver preguntas mediante SQL.
-- Analizar y visualizar las características de los Pokémon.
-- Crear una aplicación interactiva para explorar los datos y consultar los resultados.
+[Acceder a la aplicación Streamlit](https://pokedex-de-datos-benito.streamlit.app)
 
-## Datos
+La aplicación permite buscar Pokémon por nombre y filtrar por tipo, generación, legendarios y míticos. También incluye fichas individuales y una sección de análisis.
 
-La fuente de información es [PokéAPI](https://pokeapi.co/), utilizando los recursos `pokemon` y `pokemon-species`.
-
-El dataset final contiene **1.025 registros y 25 columnas**, con un registro por Pokémon y sin duplicados. Incluye información sobre:
-
-| Grupo | Variables |
-| --- | --- |
-| Identificación | ID, nombre, tipos y generación |
-| Estadísticas base | PS, ataque, defensa, ataque especial, defensa especial y velocidad |
-| Características | Altura en metros, peso en kilogramos y suma de estadísticas base |
-| Clasificación | Legendario, mítico, color y hábitat |
-| Otros datos | Ratio de captura, felicidad base, porcentaje de hembras, evolución anterior, imagen y descripción |
-
-Los datos preparados se encuentran en [pokemon.csv](data/pokemon.csv) y en la base de datos [pokemon.db](data/pokemon.db). Algunos campos pueden contener valores nulos cuando no están disponibles o no son aplicables.
-
-## Tecnologías utilizadas
-
-- **Python** y Jupyter Notebook: desarrollo y análisis.
-- **Requests**: extracción de datos de PokéAPI.
-- **Pandas**: transformación, limpieza y análisis de datos.
-- **SQLite / SQL**: almacenamiento y consultas.
-- **Matplotlib y Plotly**: gráficos y visualización.
-- **Streamlit y CSS**: aplicación web e interfaz.
-
-## Desarrollo por fases
-
-| Fase | Notebook | Trabajo realizado |
-| --- | --- | --- |
-| A | [01_descarga.ipynb](notebooks/01_descarga.ipynb) | Descarga de información desde PokéAPI. |
-| B | [02_limpieza.ipynb](notebooks/02_limpieza.ipynb) | Limpieza, validación y preparación del CSV. |
-| C | [03_base_de_datos.ipynb](notebooks/03_base_de_datos.ipynb) | Creación de la base de datos SQLite y consultas SQL. |
-| D | [04_analisis.ipynb](notebooks/04_analisis.ipynb) | Resolución de las diez preguntas de análisis de la prueba técnica. |
-| E | [app.py](app.py) | Desarrollo de la Pokédex interactiva en Streamlit. |
-
-El [enunciado de la prueba técnica](docs/enunciado.pdf) está disponible en la carpeta de documentación.
-
-## Principales resultados
-
-- **Agua** es el tipo más frecuente y **Hielo** el menos frecuente, considerando los tipos principales y secundarios.
-- **Dragón** presenta la mayor media de estadísticas base totales incluso al excluir los Pokémon legendarios y míticos.
-- La **novena generación** presenta la mayor media de estadísticas base totales.
-
-La potencia total se calcula sumando las seis estadísticas base. Es una medida descriptiva y no representa necesariamente el rendimiento de un Pokémon en combate. Los Pokémon de doble tipo se cuentan en ambos grupos en los análisis por tipo.
-
-## Aplicación Streamlit
-
-La aplicación está dividida en dos secciones:
-
-- **Pokédex:** buscador por nombre, filtros por tipo, generación, legendarios y míticos, y listado paginado de Pokémon. Cada Pokémon tiene una ficha con su imagen, estadísticas, altura, peso y evolución anterior.
-- **Análisis:** gráficos para comparar los tipos más frecuentes, la potencia media por tipo y las estadísticas medias por generación.
+![Vista principal de la Pokédex](docs/img/pokedex.png)
 
 ### Ficha individual
 
-![Ficha individual de un Pokémon](docs/img/ficha.png.png)
+![Ficha individual](docs/img/ficha.png)
 
-### Visualización de resultados
+### Análisis de datos
 
-![Gráficos de análisis](docs/img/analisis.png.png)
+![Gráficos de análisis](docs/img/analisis.png)
 
-## Estructura del proyecto
+### Power BI
+
+Panel interactivo con tres gráficos, segmentadores por generación, tipo y legendarios, y una medida DAX para contar los Pokémon.
+
+[Descargar archivo de Power BI](panel.pbix)
+
+![Panel de Power BI](docs/img/panel.png)
+
+## 2. Principales conclusiones
+
+- **Agua es el tipo más frecuente**, con 154 Pokémon, mientras que Hielo es el menos frecuente, con 48. Se tienen en cuenta tanto el tipo principal como el secundario.
+
+- **Dragón tiene la mayor media de estadísticas base totales**, con 467,55 puntos después de excluir los Pokémon legendarios y míticos.
+
+- **La novena generación tiene la mayor media de estadísticas base totales**, con 457,39 puntos, frente a los 407,64 de la primera generación.
+
+## 3. Datos y metodología
+
+La información procede de [PokéAPI](https://pokeapi.co/).
+
+Fecha de descarga: 23 de diciembre de 2026.
+
+Se utilizaron dos recursos de la API:
+
+- `pokemon`: estadísticas, tipos, altura, peso e imágenes.
+- `pokemon-species`: generación, clasificación, descripción y otros datos de la especie.
+
+Se realizaron 2.050 peticiones para obtener información de los 1.025 Pokémon.
+
+Los archivos JSON originales se guardaron antes de realizar la limpieza.
+
+### Limpieza de datos
+
+El dataset final contiene 1.025 registros y 25 columnas, sin duplicados.
+
+Durante la limpieza se realizaron las siguientes tareas:
+
+- Selección de las variables necesarias.
+- Traducción de los nombres de los tipos al español.
+- Conversión de la altura de decímetros a metros.
+- Conversión del peso de hectogramos a kilogramos.
+- Revisión de los tipos de datos y valores nulos.
+- Cálculo del total de las seis estadísticas base.
+- Exportación de los datos a CSV.
+- Creación de una base de datos SQLite.
+
+Se conservaron los valores nulos cuando representaban información no disponible o no aplicable.
+
+### Archivos de datos
+
+- [Dataset limpio en CSV](data/pokemon.csv)
+- [Base de datos SQLite](data/pokemon.db)
+
+## 4. Instalación y ejecución
+
+### Requisitos
+
+- Python 3.
+- Git.
+- VS Code o Jupyter Notebook para ejecutar los cuadernos.
+- Power BI Desktop para abrir el panel.
+
+El proyecto se ha desarrollado utilizando Python 3.14.
+
+### Descargar el repositorio
+
+```bash
+git clone https://github.com/benialcala1998-dot/pokedex-de-datos.git
+cd pokedex-de-datos
+```
+
+### Instalar las dependencias
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Ejecutar Streamlit
+
+```bash
+python -m streamlit run app.py
+```
+
+La aplicación se abrirá en el navegador, normalmente en http://localhost:8501.
+
+No es necesario descargar de nuevo los datos para utilizar la aplicación, ya que el repositorio incluye la base de datos SQLite.
+
+### Reproducir el proyecto
+
+Los notebooks deben ejecutarse en el siguiente orden:
+
+| Fase | Notebook | Descripción |
+| --- | --- | --- |
+| A | [01_descarga.ipynb](notebooks/01_descarga.ipynb) | Descarga de los datos de PokéAPI. |
+| B | [02_limpieza.ipynb](notebooks/02_limpieza.ipynb) | Limpieza y preparación del dataset. |
+| C | [03_base_de_datos.ipynb](notebooks/03_base_de_datos.ipynb) | Creación de SQLite y consultas SQL. |
+| D | [04_analisis.ipynb](notebooks/04_analisis.ipynb) | Resolución de las diez preguntas de análisis. |
+
+Para ejecutar los notebooks puede ser necesario instalar el kernel de Python:
+
+```bash
+python -m pip install ipykernel
+```
+
+La fase de descarga necesita conexión a Internet. Los archivos JSON originales no están incluidos en GitHub.
+
+Para consultar el panel, abrir `panel.pbix` con Power BI Desktop. Si se quieren actualizar los datos desde otro ordenador, puede ser necesario configurar la ruta del CSV.
+
+### Estructura del proyecto
 
 ```text
 pokedex-de-datos/
 ├── .streamlit/
+│   └── config.toml
 ├── data/
 │   ├── pokemon.csv
 │   └── pokemon.db
 ├── docs/
 │   ├── enunciado.pdf
 │   └── img/
+│       ├── pokedex.png
+│       ├── ficha.png
+│       ├── analisis.png
+│       └── panel.png
 ├── notebooks/
 │   ├── 01_descarga.ipynb
 │   ├── 02_limpieza.ipynb
 │   ├── 03_base_de_datos.ipynb
 │   └── 04_analisis.ipynb
+├── .gitignore
 ├── app.py
 ├── estilos.css
+├── panel.pbix
 ├── requirements.txt
 └── README.md
 ```
 
-## Instalación y ejecución
+## 5. Reflexiones personales
 
-Es necesario tener Python 3 y Git instalados.
+### F1. Decisión tomada
 
-1. Clonar el repositorio y acceder a su carpeta:
+He decidido conservar los valores nulos porque no siempre representan un error. Por ejemplo, un Pokémon puede no tener un segundo tipo o una evolución anterior. Eliminar estos registros supondría perder información válida.
 
-   ```bash
-   git clone https://github.com/benialcala1998-dot/pokedex-de-datos.git
-   cd pokedex-de-datos
-   ```
+### F2. Una conclusión explicada de forma sencilla
 
-2. Instalar las dependencias (preferiblemente en un entorno virtual):
+Los Pokémon de tipo Dragón tienen, de media, las mejores estadísticas base. Incluso quitando los legendarios y míticos, siguen ocupando el primer puesto. Esto no significa que siempre ganen un combate.
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+### F3. Limitaciones del análisis
 
-3. Ejecutar la aplicación desde la raíz del proyecto:
+El total de estadísticas base no tiene en cuenta los movimientos, las habilidades ni las ventajas entre tipos. Con más tiempo, me gustaría analizar estos factores para estudiar mejor el rendimiento en combate.
 
-   ```bash
-   python -m streamlit run app.py
-   ```
+### F4. Uso de inteligencia artificial
 
-4. Abrir la dirección indicada por Streamlit en el navegador (normalmente `http://localhost:8501`).
+He utilizado ChatGPT como apoyo durante el desarrollo del código, para resolver errores, entender conceptos y mejorar el diseño de Streamlit y Power BI.
 
-No es necesario volver a descargar los datos de PokéAPI para ejecutar la aplicación: se utiliza la base SQLite incluida en el repositorio. Las imágenes externas pueden requerir conexión a Internet.
-
-Para reproducir el análisis completo, abrir los notebooks con Jupyter o VS Code y ejecutarlos en orden del 01 al 04. La fase de descarga necesita conexión a Internet.
-
-## Próximos pasos
-
-- Publicar la aplicación en Streamlit Community Cloud.
-- Incorporar al repositorio el informe de Power BI cuando esté finalizado.
+He comprobado los resultados ejecutando el código, revisando los datos, realizando consultas SQL y comparando las cifras obtenidas en Python con las de Power BI. También he probado los filtros y las funcionalidades de la aplicación.
 
 ## Autor
 
-**Benito Peña Alcalá** — Bootcamp de Análisis de Datos e Inteligencia Artificial.
+**Benito Peña Alcalá**
+
+Bootcamp de Análisis de Datos e Inteligencia Artificial - Upgrade Hub.
 
 [Perfil de GitHub](https://github.com/benialcala1998-dot)
 
-Proyecto educativo no oficial. Los datos e imágenes proceden de PokéAPI; Pokémon pertenece a sus respectivos titulares.
+[Enunciado de la prueba técnica](docs/enunciado.pdf)
+
+Proyecto educativo no oficial. Los datos e imágenes proceden de PokéAPI. Pokémon pertenece a sus respectivos titulares.
