@@ -133,3 +133,11 @@ h1 {
     color: #FEE2E2;
     margin: 8px 0 0;
 }
+/* Ajuste de los valores de las tarjetas */
+[data-testid="stMetricValue"] {
+    font-size: 24px !important;
+}
+
+[data-testid="stMetric"] {
+    padding: 12px;
+}
